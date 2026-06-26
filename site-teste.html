@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEGOTECH • FLL Manager</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#edf2ff;
+color:#1e1e1e;
+}
+
+.header{
+background:linear-gradient(135deg,#25115f,#4b2bbf);
+color:white;
+padding:30px;
+border-radius:25px;
+margin:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.header h1{
+font-size:38px;
+font-weight:800;
+}
+
+.nav{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin:0 20px 20px 20px;
+}
+
+.nav button{
+background:white;
+border:none;
+padding:12px 18px;
+border-radius:14px;
+cursor:pointer;
+font-weight:600;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.nav button:hover{
+background:#311b92;
+color:white;
+}
+
+.container{
+padding:20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:22px;
+border-radius:20px;
+box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+h2{
+color:#311b92;
+margin-bottom:15px;
+}
+
+input,textarea,select{
+width:100%;
+padding:12px;
+border-radius:12px;
+border:1px solid #ddd;
+margin-bottom:10px;
+}
+
+textarea{min-height:90px;}
+
+button.action{
+background:#311b92;
+color:white;
+border:none;
+padding:12px;
+border-radius:12px;
+cursor:pointer;
+font-weight:700;
+margin-top:5px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+margin:20px;
+}
+
+.stat{
+background:white;
+padding:20px;
+border-radius:18px;
+text-align:center;
+box-shadow:0 6px 18px rgba(0,0,0,0.08);
+}
+
+.stat h1{
+color:#311b92;
+font-size:32px;
+}
+
+/* KANBAN */
+.kanban{
+display:flex;
+gap:15px;
+overflow-x:auto;
+padding:10px;
+}
+
+.column{
+min-width:300px;
+background:#f4f6ff;
+border-radius:18px;
+padding:15px;
+}
+
+.column h3{
+text-align:center;
+margin-bottom:10px;
+color:#311b92;
+}
+
+.task{
+background:white;
+padding:12px;
+border-radius:14px;
+margin-bottom:10px;
+cursor:grab;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.item{
+background:white;
+padding:18px;
+border-radius:18px;
+margin-bottom:10px;
+box-shadow:0 6px 18px rgba(0,0,0,0.08);
+}
+
+.delete{
+margin-top:8px;
+background:#e53935;
+color:white;
+border:none;
+padding:6px 10px;
+border-radius:10px;
+cursor:pointer;
+font-size:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>🏆 LEGOTECH FLL</h1>
+</div>
+
+<div class="nav">
+<button onclick="document.getElementById('smart').scrollIntoView()">SMART</button>
+<button onclick="document.getElementById('kanban').scrollIntoView()">KANBAN</button>
+<button onclick="document.getElementById('swot').scrollIntoView()">SWOT</button>
+<button onclick="document.getElementById('plan').scrollIntoView()">5W2H</button>
+</div>
+
+<div class="stats">
+<div class="stat"><h1 id="s1">0</h1><p>SMART</p></div>
+<div class="stat"><h1 id="s2">0</h1><p>Tarefas</p></div>
+<div class="stat"><h1 id="s3">0</h1><p>Planos</p></div>
+<div class="stat"><h1 id="s4">0</h1><p>SWOT</p></div>
+</div>
+
+<div class="container">
+
+<!-- SMART -->
+<div class="card" id="smart">
+<h2>🎯 SMART</h2>
+<input id="st1" placeholder="Meta">
+<input id="st2" placeholder="Área">
+<input id="st3" placeholder="Prazo">
+<textarea id="st4" placeholder="Descrição"></textarea>
+<button class="action" onclick="addSmart()">Adicionar</button>
+<div id="smartList"></div>
+</div>
+
+<!-- KANBAN -->
+<div class="card" id="kanban">
+<h2>📋 Kanban</h2>
+
+<div class="kanban">
+<div class="column" ondrop="drop(event,'todo')" ondragover="allow(event)">
+<h3>A Fazer</h3>
+<div id="todo"></div>
+</div>
+
+<div class="column" ondrop="drop(event,'doing')" ondragover="allow(event)">
+<h3>Fazendo</h3>
+<div id="doing"></div>
+</div>
+
+<div class="column" ondrop="drop(event,'done')" ondragover="allow(event)">
+<h3>Feito</h3>
+<div id="done"></div>
+</div>
+</div>
+
+<input id="tk1" placeholder="Tarefa">
+<button class="action" onclick="addTask()">Adicionar tarefa</button>
+</div>
+
+<!-- SWOT -->
+<div class="card" id="swot">
+<h2>📊 SWOT</h2>
+<textarea id="sw1"></textarea>
+<textarea id="sw2"></textarea>
+<textarea id="sw3"></textarea>
+<textarea id="sw4"></textarea>
+<button class="action" onclick="addSwot()">Salvar SWOT</button>
+<button class="action" onclick="exportSwotPDF()">Exportar PDF</button>
+<div id="swotList"></div>
+</div>
+
+<!-- 5W2H -->
+<div class="card" id="plan">
+<h2>🧠 5W2H</h2>
+<input id="p1">
+<input id="p2">
+<input id="p3">
+<input id="p4">
+<input id="p5">
+<input id="p6">
+<textarea id="p7"></textarea>
+<button class="action" onclick="addPlan()">Salvar</button>
+<div id="planList"></div>
+</div>
+
+</div>
+
+<script>
+
+let smart=[],tasks=[],swot=[],plans=[];
+
+/* SMART */
+function addSmart(){
+smart.push({t:st1.value,a:st2.value,p:st3.value,d:st4.value});
+render();
+}
+
+/* TASK */
+function addTask(){
+tasks.push({t:tk1.value,s:'todo'});
+tk1.value="";
+render();
+}
+
+function allow(ev){ev.preventDefault();}
+function drag(ev,i){ev.dataTransfer.setData("i",i);}
+
+function drop(ev,status){
+ev.preventDefault();
+let i=ev.dataTransfer.getData("i");
+tasks[i].s=status;
+render();
+}
+
+/* SWOT */
+function addSwot(){
+swot.push({f:sw1.value,fr:sw2.value,o:sw3.value,th:sw4.value});
+render();
+}
+
+/* 5W2H */
+function addPlan(){
+plans.push({o:p1.value});
+render();
+}
+
+/* DELETE */
+function delSmart(i){smart.splice(i,1);render();}
+function delTask(i){tasks.splice(i,1);render();}
+function delSwot(i){swot.splice(i,1);render();}
+function delPlan(i){plans.splice(i,1);render();}
+
+/* PDF SWOT */
+function exportSwotPDF(){
+const {jsPDF}=window.jspdf;
+const doc=new jsPDF();
+let y=20;
+
+doc.text("SWOT LEGOTECH",20,y);
+y+=10;
+
+swot.forEach((s,i)=>{
+doc.text(`Forças: ${s.f}`,20,y);y+=8;
+doc.text(`Fraquezas: ${s.fr}`,20,y);y+=8;
+doc.text(`Oportunidades: ${s.o}`,20,y);y+=8;
+doc.text(`Ameaças: ${s.th}`,20,y);y+=12;
+});
+
+doc.save("swot.pdf");
+}
+
+/* RENDER */
+function render(){
+
+smartList.innerHTML=smart.map((s,i)=>
+`<div class='item'>${s.t}<br><button class='delete' onclick='delSmart(${i})'>Excluir</button></div>`
+).join("");
+
+todo.innerHTML=tasks.filter(t=>t.s=='todo').map((t,i)=>
+`<div class='task' draggable='true' ondragstart='drag(event,${i})'>${t.t}<br><button class='delete' onclick='delTask(${i})'>Excluir</button></div>`
+).join("");
+
+doing.innerHTML=tasks.filter(t=>t.s=='doing').map((t,i)=>
+`<div class='task'>${t.t}<br><button class='delete' onclick='delTask(${i})'>Excluir</button></div>`
+).join("");
+
+done.innerHTML=tasks.filter(t=>t.s=='done').map((t,i)=>
+`<div class='task'>${t.t}<br><button class='delete' onclick='delTask(${i})'>Excluir</button></div>`
+).join("");
+
+swotList.innerHTML=swot.map((s,i)=>
+`<div class='item'>${s.f}<br><button class='delete' onclick='delSwot(${i})'>Excluir</button></div>`
+).join("");
+
+planList.innerHTML=plans.map((p,i)=>
+`<div class='item'>${p.o}<br><button class='delete' onclick='delPlan(${i})'>Excluir</button></div>`
+).join("");
+
+s1.innerText=smart.length;
+s2.innerText=tasks.length;
+s3.innerText=plans.length;
+s4.innerText=swot.length;
+}
+
+render();
+
+</script>
+
+</body>
+</html>

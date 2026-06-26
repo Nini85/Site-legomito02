@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>LEGOTECH | Central de Testes FLL</title>
+
+<link
+rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+
+*{
+
+margin:0;
+
+padding:0;
+
+box-sizing:border-box;
+
+font-family:'Poppins',sans-serif;
+
+}
+
+body{
+
+background:#edf2ff;
+
+color:#1e1e1e;
+
+}
+
+.container{
+
+max-width:1500px;
+
+margin:auto;
+
+padding:30px;
+
+}
+
+.header{
+
+background:linear-gradient(
+135deg,
+#25115f,
+#4b2bbf
+);
+
+padding:35px;
+
+border-radius:30px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+color:white;
+
+box-shadow:
+0 15px 35px rgba(0,0,0,0.18);
+
+margin-bottom:25px;
+
+}
+
+.header-left h1{
+
+font-size:52px;
+
+font-weight:800;
+
+}
+
+.header-left p{
+
+margin-top:10px;
+
+font-size:18px;
+
+opacity:.9;
+
+}
+
+.header img{
+
+width:220px;
+
+}
+
+.dashboard{
+
+display:grid;
+
+grid-template-columns:
+repeat(
+auto-fit,
+minmax(250px,1fr)
+);
+
+gap:20px;
+
+margin-bottom:25px;
+
+}
+
+.metric{
+
+background:white;
+
+padding:28px;
+
+border-radius:24px;
+
+box-shadow:
+0 8px 25px rgba(0,0,0,.08);
+
+}
+
+.metric h3{
+
+color:#311b92;
+
+font-size:18px;
+
+margin-bottom:10px;
+
+}
+
+.metric h1{
+
+font-size:42px;
+
+}
+
+.card{
+
+background:white;
+
+padding:30px;
+
+border-radius:24px;
+
+box-shadow:
+0 8px 25px rgba(0,0,0,.08);
+
+margin-bottom:25px;
+
+}
+
+.card h2{
+
+color:#311b92;
+
+margin-bottom:20px;
+
+font-size:32px;
+
+}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(
+auto-fit,
+minmax(250px,1fr)
+);
+
+gap:20px;
+
+}
+
+.input-group{
+
+display:flex;
+
+flex-direction:column;
+
+}
+
+.input-group label{
+
+font-weight:600;
+
+margin-bottom:8px;
+
+}
+
+input{
+
+padding:15px;
+
+border:1px solid #d8d8d8;
+
+border-radius:14px;
+
+font-size:16px;
+
+}
+
+button{
+
+padding:16px;
+
+border:none;
+
+border-radius:16px;
+
+cursor:pointer;
+
+font-size:17px;
+
+font-weight:700;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:translateY(-3px);
+
+}
+
+.primary{
+
+background:#311b92;
+
+color:white;
+
+}
+
+.good{
+
+background:#00a86b;
+
+color:white;
+
+}
+
+.bad{
+
+background:#e53935;
+
+color:white;
+
+}
+
+.warn{
+
+background:#ff9800;
+
+color:white;
+
+}
+
+.timer-box{
+
+text-align:center;
+
+background:
+linear-gradient(
+135deg,
+#311b92,
+#673ab7
+);
+
+padding:35px;
+
+border-radius:28px;
+
+color:white;
+
+}
+
+.timer-box h1{
+
+font-size:90px;
+
+}
+
+.timer-box p{
+
+font-size:20px;
+
+margin-top:10px;
+
+}
+
+.progress{
+
+width:100%;
+
+height:18px;
+
+background:#dcdcdc;
+
+border-radius:50px;
+
+overflow:hidden;
+
+margin-top:25px;
+
+}
+
+.progress-bar{
+
+width:100%;
+
+height:100%;
+
+background:
+linear-gradient(
+90deg,
+#00e676,
+#00c853
+);
+
+transition:1s;
+
+}
+
+.footer{
+
+text-align:center;
+
+padding:30px;
+
+opacity:.7;
+
+}
+
+@media(max-width:900px){
+
+.header{
+
+flex-direction:column;
+
+text-align:center;
+
+gap:20px;
+
+}
+
+.header-left h1{
+
+font-size:38px;
+
+}
+
+.header img{
+
+width:170px;
+
+}
+
+.timer-box h1{
+
+font-size:65px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<div class="header-left">
+
+<h1>🏆 LEGOTECH</h1>
+
+<p>
+
+Central Profissional de Testes FLL
+
+</p>
+
+</div>
+
+<img
+src="WhatsApp_Image_2026-01-27_at_14.16.23-removebg-preview.png">
+
+</div>
+<!-- DASHBOARD -->
+
+<div class="dashboard">
+
+<div class="metric">
+
+<h3>🎯 Missões Executadas</h3>
+
+<h1 id="totalMissoes">
+
+0
+
+</h1>
+
+</div>
+
+<div class="metric">
+
+<h3>🏆 Taxa de Sucesso</h3>
+
+<h1 id="taxaSucesso">
+
+0%
+
+</h1>
+
+</div>
+
+<div class="metric">
+
+<h3>❌ Total de Falhas</h3>
+
+<h1 id="totalFalhas">
+
+0
+
+</h1>
+
+</div>
+
+<div class="metric">
+
+<h3>⚡ Melhor Tempo</h3>
+
+<h1 id="melhorTempo">
+
+--:--
+
+</h1>
+
+</div>
+
+</div>
+
+<!-- CRONÔMETRO -->
+
+<div class="card">
+
+<h2>
+
+⏱️ Cronômetro Oficial FLL
+
+</h2>
+
+<div class="timer-box">
+
+<h1 id="timer">
+
+02:30
+
+</h1>
+
+<p>
+
+Tempo oficial da rodada
+
+</p>
+
+<div class="progress">
+
+<div
+class="progress-bar"
+id="progressBar">
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="grid">
+
+<button
+class="primary"
+id="startBtn">
+
+▶️ Iniciar
+
+</button>
+
+<button
+class="warn"
+id="pauseBtn">
+
+⏸️ Pausar
+
+</button>
+
+<button
+class="bad"
+id="resetBtn">
+
+🔄 Reiniciar
+
+</button>
+
+<button
+class="good"
+id="clearBtn">
+
+🗑️ Limpar Histórico
+
+</button>
+
+</div>
+
+</div>
+
+<!-- DADOS DA MISSÃO -->
+
+<div class="card">
+
+<h2>
+
+🎯 Registrar Missão
+
+</h2>
+
+<div class="grid">
+
+<div class="input-group">
+
+<label>
+
+Nome da missão
+
+</label>
+
+<input
+id="missionName"
+placeholder="Ex: Corais">
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Integrante responsável
+
+</label>
+
+<input
+id="responsavel"
+placeholder="Nome do integrante">
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Número da saída
+
+</label>
+
+<input
+id="saida"
+placeholder="Ex: 1">
+
+</div>
+
+</div>
+
+<br>
+
+<div class="grid">
+
+<button
+class="good"
+id="successBtn">
+
+✅ Sucesso
+
+</button>
+
+<button
+class="bad"
+id="failBtn">
+
+❌ Falha
+
+</button>
+
+</div>
+
+</div>
+<!-- HISTÓRICO -->
+
+<div class="card">
+
+<h2>
+
+📋 Histórico das Tentativas
+
+</h2>
+
+<div
+id="alerta"
+style="display:none;">
+
+⚠️ Atenção!
+
+</div>
+
+<br>
+
+<div class="input-group">
+
+<label>
+
+🔍 Pesquisar missão
+
+</label>
+
+<input
+
+id="filtroMissao"
+
+placeholder="Digite o nome da missão"
+
+>
+
+</div>
+
+<br>
+
+<div style="overflow-x:auto;">
+
+<table id="tabelaTentativas">
+
+<thead>
+
+<tr>
+
+<th>#</th>
+
+<th>Missão</th>
+
+<th>Integrante</th>
+
+<th>Saída</th>
+
+<th>Tempo</th>
+
+<th>Resultado</th>
+
+</tr>
+
+</thead>
+
+<tbody id="historico">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<style>
+
+#alerta{
+
+background:#ffebee;
+
+border-left:6px solid #e53935;
+
+padding:18px;
+
+border-radius:15px;
+
+font-weight:700;
+
+color:#b71c1c;
+
+font-size:18px;
+
+}
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+}
+
+thead{
+
+background:#311b92;
+
+color:white;
+
+}
+
+th{
+
+padding:18px;
+
+font-size:16px;
+
+}
+
+td{
+
+padding:16px;
+
+border-bottom:1px solid #ececec;
+
+text-align:center;
+
+}
+
+tr:hover{
+
+background:#f5f3ff;
+
+}
+
+.sucesso{
+
+color:#00a86b;
+
+font-weight:700;
+
+}
+
+.falha{
+
+color:#e53935;
+
+font-weight:700;
+
+}
+
+</style>
+<!-- GRÁFICOS E DESEMPENHO -->
+
+<div class="grid">
+
+<div class="card">
+
+<h2>
+
+📊 Desempenho da Equipe
+
+</h2>
+
+<canvas
+
+id="graficoTentativas"
+
+height="120"
+
+>
+
+</canvas>
+
+</div>
+
+<div class="card">
+
+<h2>
+
+🏆 Painel de Desempenho
+
+</h2>
+
+<div class="grid">
+
+<div class="metric">
+
+<h3>
+
+✅ Sucessos
+
+</h3>
+
+<h1 id="sucessosPainel">
+
+0
+
+</h1>
+
+</div>
+
+<div class="metric">
+
+<h3>
+
+❌ Falhas
+
+</h3>
+
+<h1 id="falhasPainel">
+
+0
+
+</h1>
+
+</div>
+
+<div class="metric">
+
+<h3>
+
+🚀 Eficiência
+
+</h3>
+
+<h1 id="eficienciaPainel">
+
+0%
+
+</h1>
+
+</div>
+
+<div class="metric">
+
+<h3>
+
+🎯 Missão mais executada
+
+</h3>
+
+<h1
+id="missaoPopular"
+style="font-size:24px;">
+
+-
+
+</h1>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ALERTA DE REVISÃO -->
+
+<div class="card">
+
+<h2>
+
+⚠️ Central de Revisão
+
+</h2>
+
+<div
+id="alertasTecnicos">
+
+Nenhuma missão necessita revisão.
+
+</div>
+
+</div>
+
+<style>
+
+#alertasTecnicos{
+
+background:#fff8e1;
+
+padding:22px;
+
+border-radius:18px;
+
+font-weight:600;
+
+font-size:18px;
+
+border-left:6px solid #ff9800;
+
+}
+
+canvas{
+
+width:100% !important;
+
+}
+
+</style>
+
+<!-- KANBAN -->
+
+<div class="card">
+
+<h2>
+
+📌 Central de Organização LEGOTECH
+
+</h2>
+
+<div class="input-group">
+
+<label>
+
+Nova tarefa
+
+</label>
+
+<div
+style="
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+">
+
+<input
+
+id="novaTarefa"
+
+placeholder="Ex: Melhorar alinhamento da missão Corais"
+
+style="flex:1;"
+
+>
+
+<button
+
+class="primary"
+
+id="addTaskBtn"
+
+>
+
+➕ Adicionar
+
+</button>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="kanban-board">
+
+<div class="kanban-column">
+
+<h3>
+
+📋 A Fazer
+
+</h3>
+
+<div
+
+id="todo"
+
+class="kanban-items"
+
+>
+
+</div>
+
+</div>
+
+<div class="kanban-column">
+
+<h3>
+
+⚙️ Em Progresso
+
+</h3>
+
+<div
+
+id="doing"
+
+class="kanban-items"
+
+>
+
+</div>
+
+</div>
+
+<div class="kanban-column">
+
+<h3>
+
+✅ Concluído
+
+</h3>
+
+<div
+
+id="done"
+
+class="kanban-items"
+
+>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<style>
+
+.kanban-board{
+
+display:grid;
+
+grid-template-columns:
+
+repeat(
+
+auto-fit,
+
+minmax(300px,1fr)
+
+);
+
+gap:20px;
+
+}
+
+.kanban-column{
+
+background:#f8f9ff;
+
+padding:22px;
+
+border-radius:22px;
+
+min-height:350px;
+
+}
+
+.kanban-column h3{
+
+text-align:center;
+
+color:#311b92;
+
+margin-bottom:20px;
+
+}
+
+.kanban-items{
+
+min-height:250px;
+
+}
+
+.task{
+
+background:white;
+
+padding:15px;
+
+margin-bottom:12px;
+
+border-radius:16px;
+
+cursor:grab;
+
+box-shadow:
+
+0 5px 15px rgba(0,0,0,.08);
+
+font-weight:600;
+
+}
+
+.task:active{
+
+cursor:grabbing;
+
+}
+
+</style>
+
+<!-- RELATÓRIOS -->
+
+<div class="card">
+
+<h2>
+
+📄 Relatórios da Sessão
+
+</h2>
+
+<div class="grid">
+
+<div class="metric">
+
+<h3>
+
+📅 Data
+
+</h3>
+
+<h1
+id="dataAtual"
+style="font-size:26px;">
+
+--
+
+</h1>
+
+</div>
+
+<div class="metric">
+
+<h3>
+
+🎯 Sessão Atual
+
+</h3>
+
+<h1
+id="sessaoAtual"
+style="font-size:26px;">
+
+Treino
+
+</h1>
+
+</div>
+
+<div class="metric">
+
+<h3>
+
+🏆 Resultado Geral
+
+</h3>
+
+<h1
+id="resultadoGeral"
+style="font-size:26px;">
+
+0%
+
+</h1>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="grid">
+
+<button
+
+class="good"
+
+id="pdfBtn">
+
+📄 Gerar Relatório PDF
+
+</button>
+
+<button
+
+class="primary"
+
+id="salvarHistoricoBtn">
+
+💾 Salvar Sessão
+
+</button>
+
+</div>
+
+</div>
+
+<!-- HISTÓRICO -->
+
+<div class="card">
+
+<h2>
+
+📚 Histórico da Equipe
+
+</h2>
+
+<div
+style="overflow-x:auto;">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Data</th>
+
+<th>Missões</th>
+
+<th>Sucessos</th>
+
+<th>Falhas</th>
+
+<th>Eficiência</th>
+
+</tr>
+
+</thead>
+
+<tbody id="historicoEquipe">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+🏆 LEGOTECH • Sistema Oficial de Gestão FLL
+
+</div>
+<script>
+
+const TEMPO_TOTAL = 150;
+
+let tempoRestante = TEMPO_TOTAL;
+
+let cronometro = null;
+
+let rodando = false;
+
+let tentativas = [];
+
+let falhasPorMissao = {};
+
+let melhorTempo = null;
+
+// ELEMENTOS
+
+const timer =
+document.getElementById('timer');
+
+const progressBar =
+document.getElementById('progressBar');
+
+const startBtn =
+document.getElementById('startBtn');
+
+const pauseBtn =
+document.getElementById('pauseBtn');
+
+const resetBtn =
+document.getElementById('resetBtn');
+
+const clearBtn =
+document.getElementById('clearBtn');
+
+const successBtn =
+document.getElementById('successBtn');
+
+const failBtn =
+document.getElementById('failBtn');
+
+const missionName =
+document.getElementById('missionName');
+
+const responsavel =
+document.getElementById('responsavel');
+
+const saida =
+document.getElementById('saida');
+
+function formatarTempo(segundos){
+
+const minutos =
+Math.floor(
+segundos/60
+);
+
+const segundosRestantes =
+segundos%60;
+
+return `${String(minutos).padStart(2,'0')}:${String(segundosRestantes).padStart(2,'0')}`;
+
+}
+
+function atualizarCronometro(){
+
+timer.innerText =
+formatarTempo(
+tempoRestante
+);
+
+const porcentagem =
+
+(tempoRestante/TEMPO_TOTAL)*100;
+
+progressBar.style.width =
+porcentagem+'%';
+
+}
+
+function iniciarCronometro(){
+
+if(rodando){
+
+return;
+
+}
+
+rodando = true;
+
+cronometro = setInterval(()=>{
+
+tempoRestante--;
+
+atualizarCronometro();
+
+if(tempoRestante<=0){
+
+pararCronometro();
+
+alert(
+
+'⏰ Tempo encerrado!'
+
+);
+
+}
+
+},1000);
+
+}
+
+function pararCronometro(){
+
+rodando = false;
+
+clearInterval(
+
+cronometro
+
+);
+
+}
+
+function reiniciarCronometro(){
+
+pararCronometro();
+
+tempoRestante =
+TEMPO_TOTAL;
+
+atualizarCronometro();
+
+}
+
+startBtn.onclick =
+iniciarCronometro;
+
+pauseBtn.onclick =
+pararCronometro;
+
+resetBtn.onclick =
+reiniciarCronometro;
+
+function registrarTentativa(resultado){
+
+const nomeMissao =
+
+missionName.value.trim() ||
+
+'Missão';
+
+const integrante =
+
+responsavel.value.trim() ||
+
+'Não informado';
+
+const numeroSaida =
+
+saida.value.trim() ||
+
+'-';
+
+const tempoUsado =
+
+TEMPO_TOTAL - tempoRestante;
+
+tentativas.push({
+
+missao:nomeMissao,
+
+integrante:integrante,
+
+saida:numeroSaida,
+
+tempo:tempoUsado,
+
+resultado:resultado
+
+});
+
+// CONTADOR DE FALHAS
+
+if(resultado==='Falha'){
+
+falhasPorMissao[nomeMissao] =
+
+(falhasPorMissao[nomeMissao] || 0)+1;
+
+}
+
+// MELHOR TEMPO
+
+if(resultado==='Sucesso'){
+
+if(
+
+melhorTempo===null ||
+
+tempoUsado<melhorTempo
+
+){
+
+melhorTempo=tempoUsado;
+
+}
+
+}
+
+atualizarDashboard();
+
+atualizarTabela();
+
+atualizarAlertas();
+
+}
+
+// DASHBOARD
+
+function atualizarDashboard(){
+
+const sucessos =
+
+tentativas.filter(
+
+t => t.resultado==='Sucesso'
+
+).length;
+
+const falhas =
+
+tentativas.filter(
+
+t => t.resultado==='Falha'
+
+).length;
+
+const total =
+
+tentativas.length;
+
+document.getElementById(
+
+'totalMissoes'
+
+).innerText = total;
+
+document.getElementById(
+
+'totalFalhas'
+
+).innerText = falhas;
+
+let eficiencia = 0;
+
+if(total>0){
+
+eficiencia =
+
+Math.round(
+
+(sucessos/total)*100
+
+);
+
+}
+
+document.getElementById(
+
+'taxaSucesso'
+
+).innerText =
+
+eficiencia+'%';
+
+document.getElementById(
+
+'eficienciaPainel'
+
+).innerText =
+
+eficiencia+'%';
+
+document.getElementById(
+
+'sucessosPainel'
+
+).innerText =
+
+sucessos;
+
+document.getElementById(
+
+'falhasPainel'
+
+).innerText =
+
+falhas;
+
+document.getElementById(
+
+'resultadoGeral'
+
+).innerText =
+
+eficiencia+'%';
+
+if(melhorTempo!==null){
+
+document.getElementById(
+
+'melhorTempo'
+
+).innerText =
+
+formatarTempo(
+
+melhorTempo
+
+);
+
+}
+
+}
+
+// BOTÕES
+
+successBtn.onclick = ()=>{
+
+registrarTentativa(
+
+'Sucesso'
+
+);
+
+};
+
+failBtn.onclick = ()=>{
+
+registrarTentativa(
+
+'Falha'
+
+);
+
+};
+
+const historico =
+
+document.getElementById(
+
+'historico'
+
+);
+
+const filtroMissao =
+
+document.getElementById(
+
+'filtroMissao'
+
+);
+
+// GRÁFICO
+
+const grafico = new Chart(
+
+document.getElementById(
+
+'graficoTentativas'
+
+),
+
+{
+
+type:'bar',
+
+data:{
+
+labels:[],
+
+datasets:[{
+
+label:'Tempo das Tentativas',
+
+data:[],
+
+backgroundColor:'#311b92',
+
+borderRadius:8
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+
+legend:{
+
+display:false
+
+}
+
+},
+
+scales:{
+
+y:{
+
+beginAtZero:true
+
+}
+
+}
+
+}
+
+}
+
+);
+
+// TABELA
+
+function atualizarTabela(){
+
+historico.innerHTML='';
+
+const filtro =
+
+filtroMissao.value
+
+.toLowerCase()
+
+.trim();
+
+tentativas
+
+.filter(item =>
+
+item.missao
+
+.toLowerCase()
+
+.includes(filtro)
+
+)
+
+.forEach((item,index)=>{
+
+historico.innerHTML += `
+
+<tr>
+
+<td>${index+1}</td>
+
+<td>${item.missao}</td>
+
+<td>${item.integrante}</td>
+
+<td>${item.saida}</td>
+
+<td>${formatarTempo(item.tempo)}</td>
+
+<td class="${
+item.resultado==='Sucesso'
+?
+'sucesso'
+:
+'falha'
+}">
+
+${item.resultado}
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+atualizarGrafico();
+
+atualizarMissaoPopular();
+
+}
+
+filtroMissao.addEventListener(
+
+'input',
+
+atualizarTabela
+
+);
+
+// ALERTAS
+
+function atualizarAlertas(){
+
+const area =
+
+document.getElementById(
+
+'alertasTecnicos'
+
+);
+
+let mensagens=[];
+
+for(
+
+let missao
+
+in
+
+falhasPorMissao
+
+){
+
+if(
+
+falhasPorMissao[missao]
+
+>=3
+
+){
+
+mensagens.push(
+
+`⚠️ Revisar a missão ${missao}`
+
+);
+
+}
+
+}
+
+if(
+
+mensagens.length===0
+
+){
+
+area.innerHTML=
+
+'Nenhuma missão necessita revisão.';
+
+}else{
+
+area.innerHTML=
+
+mensagens.join('<br>');
+
+}
+
+}
+
+// MISSÃO MAIS EXECUTADA
+
+function atualizarMissaoPopular(){
+
+const contador={};
+
+tentativas.forEach(item=>{
+
+contador[item.missao]=
+
+(contador[item.missao]||0)+1;
+
+});
+
+let maior=0;
+
+let missao='-';
+
+for(
+
+let item
+
+in
+
+contador
+
+){
+
+if(
+
+contador[item]>maior
+
+){
+
+maior=
+
+contador[item];
+
+missao=item;
+
+}
+
+}
+
+document.getElementById(
+
+'missaoPopular'
+
+).innerText=
+
+missao;
+
+}
+
+// GRÁFICO
+
+function atualizarGrafico(){
+
+grafico.data.labels=
+
+tentativas.map(
+
+(t,index)=>
+
+'T'+(index+1)
+
+);
+
+grafico.data.datasets[0].data=
+
+tentativas.map(
+
+t=>t.tempo
+
+);
+
+grafico.update();
+
+}
+
+// DATA AUTOMÁTICA
+
+document.getElementById(
+
+'dataAtual'
+
+).innerText =
+
+new Date()
+
+.toLocaleDateString(
+
+'pt-BR'
+
+);
+
+// LIMPAR SISTEMA
+
+clearBtn.onclick = ()=>{
+
+if(
+
+confirm(
+
+'Deseja apagar todo o histórico?'
+
+)
+
+){
+
+tentativas=[];
+
+falhasPorMissao={};
+
+melhorTempo=null;
+
+historico.innerHTML='';
+
+atualizarDashboard();
+
+atualizarTabela();
+
+atualizarAlertas();
+
+}
+
+};
+
+// SALVAR HISTÓRICO
+
+document.getElementById(
+
+'salvarHistoricoBtn'
+
+).onclick=()=>{
+
+const sucessos=
+
+tentativas.filter(
+
+t=>t.resultado==='Sucesso'
+
+).length;
+
+const falhas=
+
+tentativas.filter(
+
+t=>t.resultado==='Falha'
+
+).length;
+
+const total=
+
+tentativas.length;
+
+const eficiencia=
+
+total
+
+?
+
+Math.round(
+
+(sucessos/total)*100
+
+)
+
+:0;
+
+let historicos=
+
+JSON.parse(
+
+localStorage.getItem(
+
+'historicoEquipe'
+
+)
+
+)||[];
+
+historicos.push({
+
+data:
+
+new Date()
+
+.toLocaleDateString(
+
+'pt-BR'
+
+),
+
+missoes:total,
+
+sucessos:sucessos,
+
+falhas:falhas,
+
+eficiencia:eficiencia
+
+});
+
+localStorage.setItem(
+
+'historicoEquipe',
+
+JSON.stringify(
+
+historicos
+
+)
+
+);
+
+alert(
+
+'✅ Sessão salva.'
+
+);
+
+};
+
+// PDF
+
+pdfBtn.onclick = () => {
+
+const { jsPDF } = window.jspdf;
+const doc = new jsPDF();
+
+doc.setFontSize(22);
+doc.text('LEGOTECH - Relatório FLL', 20, 20);
+
+let y = 40;
+
+tentativas.forEach((item, index) => {
+doc.setFontSize(12);
+doc.text(
+`${index+1}. ${item.missao} | ${item.integrante} | ${item.resultado}`,
+20,
+y
+);
+y += 10;
+
+if (y >= 270) {
+doc.addPage();
+y = 20;
+}
+});
+
+// cria o PDF em base64 para salvar
+const pdfBase64 = doc.output('datauristring');
+
+// salva no localStorage (lista de relatórios)
+let relatorios = JSON.parse(localStorage.getItem('relatorios_legotech')) || [];
+
+relatorios.push({
+data: new Date().toLocaleString('pt-BR'),
+nome: 'Relatorio_LEGOTECH',
+arquivo: pdfBase64
+});
+
+localStorage.setItem('relatorios_legotech', JSON.stringify(relatorios));
+
+// baixa o PDF também
+doc.save('Relatorio_LEGOTECH.pdf');
+
+// vai para a página de relatórios
+window.location.href = 'relatorios.html';
+
+};
+// KANBAN
+
+document.getElementById(
+
+'addTaskBtn'
+
+).onclick=()=>{
+
+const texto=
+
+document.getElementById(
+
+'novaTarefa'
+
+);
+
+if(
+
+texto.value.trim()===''
+
+){
+
+return;
+
+}
+
+const tarefa=
+
+document.createElement(
+
+'div'
+
+);
+
+tarefa.className=
+
+'task';
+
+tarefa.draggable=true;
+
+tarefa.innerText=
+
+texto.value;
+
+tarefa.addEventListener(
+
+'dragstart',
+
+()=>{
+
+tarefa.classList.add(
+
+'dragging'
+
+);
+
+});
+
+tarefa.addEventListener(
+
+'dragend',
+
+()=>{
+
+tarefa.classList.remove(
+
+'dragging'
+
+);
+
+});
+
+document.getElementById(
+
+'todo'
+
+).appendChild(
+
+tarefa
+
+);
+
+texto.value='';
+
+};
+
+// ARRASTAR TAREFAS
+
+document
+
+.querySelectorAll(
+
+'.kanban-items'
+
+)
+
+.forEach(coluna=>{
+
+coluna.addEventListener(
+
+'dragover',
+
+e=>{
+
+e.preventDefault();
+
+const tarefa=
+
+document.querySelector(
+
+'.dragging'
+
+);
+
+if(tarefa){
+
+coluna.appendChild(
+
+tarefa
+
+);
+
+}
+
+}
+
+);
+
+});
+
+// INICIALIZAÇÃO
+
+atualizarCronometro();
+
+atualizarDashboard();
+
+atualizarTabela();
+
+atualizarAlertas();
+
+</script>
+
+</body>
+
+</html>
